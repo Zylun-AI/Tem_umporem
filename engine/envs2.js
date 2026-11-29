@@ -70,8 +70,18 @@ export function extraEnvs(U) {
     const mkStand = (len, rot, x, z, c1) => { const st = new T.Group(); st.position.set(x, 0, z); st.rotation.y = rot; for (let k = 0; k < 16; k++) { const t = seatT(c1); rep(t, len / 8, 1); const m = new T.Mesh(new T.BoxGeometry(len, 0.9, 2.0), [lam(0x777), lam(0x777), new T.MeshLambertMaterial({ map: t }), lam(0x777), lam(0x777), new T.MeshLambertMaterial({ map: t })]); m.position.set(0, 0.45 + k * 0.9, k * 1.8); st.add(m); } B(st, len, 17, 0.5, 0x8a8f95, 0, 8.5, 30.5); g.add(st); };
     mkStand(110, 0, 0, 56, '#d62828'); mkStand(110, Math.PI, 0, -56, '#d62828'); mkStand(76, Math.PI / 2, 38, 0, '#222'); mkStand(76, -Math.PI / 2, -38, 0, '#222');
     for (const z of [-54, 54]) { const gl = new T.Group(); gl.position.set(0, 0, z); B(gl, 0.12, 2.44, 0.12, 0xffffff, -3.66, 1.22, 0); B(gl, 0.12, 2.44, 0.12, 0xffffff, 3.66, 1.22, 0); B(gl, 7.32, 0.12, 0.12, 0xffffff, 0, 2.44, 0); g.add(gl); }
-    for (const [x, z] of [[-48, -66], [48, -66], [-48, 66], [48, 66]]) { Cy(g, 0.5, 0.7, 34, 0x9aa0a6, x, 17, z); B(g, 7, 3, 0.6, 0xfff8d0, x, 34, z, { basic: true }); }
-    return { bg: 0x9fc4ea, fog: [0xbcd6ee, 120, 420], hemi: [0xdfeaff, 0x7a8a6a, 1.0], sun: [0xfff2dd, 1.0, [30, 70, 20]], apply(p) { skyM.userData.set(0x4f8fd6, 0xdbe9f6); } };
+    const fl = []; for (const [x, z] of [[-48, -66], [48, -66], [-48, 66], [48, 66]]) { Cy(g, 0.5, 0.7, 34, 0x9aa0a6, x, 17, z); fl.push(B(g, 7, 3, 0.6, 0xfff8d0, x, 34, z, { basic: true })); }
+    // {night:true} = jogo à noite (refletores); {power:0..1} = refletores (0 = estádio apagado); {phones:0..1} = lanternas de celular acesas na arquibancada (fração; sem pontos na arquibancada leste perto de (38..47, z −2,5..2,5))
+    const NP = 5200, pp = new Float32Array(NP * 3), pr = []; { const R2 = rng(77); for (let i = 0; i < NP; i++) { const side = i % 4, k = R2() * 15.5, u = R2() - 0.5; let x, z; const y = 1.6 + k * 0.9;
+      if (side === 0) { x = u * 108; z = 56 + k * 1.8; } else if (side === 1) { x = u * 108; z = -56 - k * 1.8; } else if (side === 2) { x = 38 + k * 1.8; z = u * 74; } else { x = -38 - k * 1.8; z = u * 74; }
+      if (side === 2 && x < 47 && Math.abs(z) < 2.5) z += 5 * Math.sign(z || 1); pp.set([x, y, z], i * 3); pr.push(R2()); } }
+    const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(pp, 3)); const pm = new T.PointsMaterial({ color: 0xfffbe8, size: 4.5, sizeAttenuation: false, transparent: true, depthWrite: false, blending: T.AdditiveBlending });
+    const phones = new T.Points(pg, pm); phones.frustumCulled = false; g.add(phones);
+    return { bg: 0x9fc4ea, fog: [0xbcd6ee, 120, 420], hemi: [0xdfeaff, 0x7a8a6a, 1.0], sun: [0xfff2dd, 1.0, [30, 70, 20]], apply(p) {
+      const night = !!p.night, pw = p.power === undefined ? 1 : p.power, ph = p.phones || 0;
+      if (!night) { skyM.userData.set(0x4f8fd6, 0xdbe9f6); this.bg = 0x9fc4ea; this.fog = [0xbcd6ee, 120, 420]; this.hemi = [0xdfeaff, 0x7a8a6a, 1.0]; this.sun = [0xfff2dd, 1.0, [30, 70, 20]]; fl.forEach(m => m.material.color.set(0xfff8d0)); }
+      else { skyM.userData.set(0x03050f, 0x0c1430); this.bg = 0x05070f; this.fog = [0x05070f, 140, 460]; this.hemi = [0xc8d4ff, 0x2a3326, 0.12 + 0.75 * pw]; this.sun = [0xfff6e6, 0.05 + 0.85 * pw, [20, 60, 30]]; fl.forEach(m => m.material.color.set(pw > 0.3 ? 0xffffff : 0x1a1c22)); }
+      pg.setDrawRange(0, Math.floor(NP * ph)); phones.visible = ph > 0.001; } };
   });
 
   // ================= SKYLINE NOITE =================
