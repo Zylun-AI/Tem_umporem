@@ -10,6 +10,7 @@ import { shipEnvs } from './envs9.js';
 import { mountainEnvs } from './envs10.js';
 import { jungleEnvs } from './envs11.js';
 import { volcanoEnvs } from './envs12.js';
+import { savannaEnvs } from './envs13.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -145,5 +146,6 @@ export function buildEnvs(THREE, scene) {
   mountainEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   jungleEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   volcanoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  savannaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
