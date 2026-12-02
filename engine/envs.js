@@ -11,6 +11,7 @@ import { mountainEnvs } from './envs10.js';
 import { jungleEnvs } from './envs11.js';
 import { volcanoEnvs } from './envs12.js';
 import { savannaEnvs } from './envs13.js';
+import { polderEnvs } from './envs14.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -147,5 +148,6 @@ export function buildEnvs(THREE, scene) {
   jungleEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   volcanoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   savannaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  polderEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
