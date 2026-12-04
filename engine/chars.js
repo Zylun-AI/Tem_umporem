@@ -260,6 +260,10 @@ export function makeProp(key) {
   else if (key === 'baby') { add(new THREE.CapsuleGeometry(0.08, 0.16, 4, 8), 0xbfe3ff, [0, -0.08, 0.12], [1.4, 0, 0]); add(new THREE.SphereGeometry(0.07, 10, 8), 0xf3c9a0, [0, -0.02, 0.26]); }
   else if (key === 'umbrella') { add(new THREE.CylinderGeometry(0.01, 0.01, 0.8, 6), 0x333333, [0, 0.3, 0]); add(new THREE.ConeGeometry(0.5, 0.2, 10, 1, true), 0xd62828, [0, 0.72, 0]); }
   else if (key === 'machete') { add(new THREE.BoxGeometry(0.035, 0.12, 0.035), 0x3a2a1a, [0, -0.03, 0.04]); add(new THREE.BoxGeometry(0.02, 0.5, 0.07), 0xc8ccd2, [0, -0.32, 0.06]); }
+  else if (key === 'hoe') { add(new THREE.CylinderGeometry(0.018, 0.018, 1.3, 6), 0xb07a3c, [0, -0.3, 0.12], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.22, 0.05, 0.2), 0x8a8e94, [0, -0.95, 0.32], [0.18, 0, 0]); }
+  else if (key === 'horn') { add(new THREE.ConeGeometry(0.06, 0.55, 10, 1, true), 0xe8dcc0, [0, 0.02, 0.28], [-1.4, 0, 0]); add(new THREE.ConeGeometry(0.03, 0.25, 8), 0x5a3a2a, [0, -0.02, 0.0], [1.6, 0, 0]); }
+  else if (key === 'rod') { add(new THREE.CylinderGeometry(0.012, 0.02, 1.8, 6), 0x6a4a2a, [0, 0.35, 0.55], [-0.9, 0, 0]); }
+  else if (key === 'cloth') { add(new THREE.BoxGeometry(0.22, 0.2, 0.04), 0xf2f2f2, [0, -0.02, 0.08]); }
   else if (key === 'broom') { add(new THREE.CylinderGeometry(0.018, 0.018, 1.25, 6), 0xb07a3c, [0, -0.3, 0.12], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.3, 0.16, 0.08), 0xd9b84a, [0, -0.93, 0.24], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.32, 0.04, 0.09), 0xc0392b, [0, -0.84, 0.225], [0.18, 0, 0]); }
   else if (key === 'bolt') { add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 6), 0x9aa0a6, [0, -0.04, 0.05], [1.5, 0, 0]); }
   return g;
