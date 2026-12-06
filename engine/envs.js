@@ -15,6 +15,7 @@ import { polderEnvs } from './envs14.js';
 import { steppeEnvs } from './envs15.js';
 import { pantanalEnvs } from './envs16.js';
 import { caatingaEnvs } from './envs17.js';
+import { lencoisEnvs } from './envs18.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -155,5 +156,6 @@ export function buildEnvs(THREE, scene) {
   steppeEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   pantanalEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   caatingaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  lencoisEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
