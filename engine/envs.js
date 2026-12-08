@@ -17,6 +17,7 @@ import { pantanalEnvs } from './envs16.js';
 import { caatingaEnvs } from './envs17.js';
 import { lencoisEnvs } from './envs18.js';
 import { mangueEnvs } from './envs19.js';
+import { mataEnvs } from './envs20.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -159,5 +160,6 @@ export function buildEnvs(THREE, scene) {
   caatingaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   lencoisEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   mangueEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  mataEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
