@@ -18,6 +18,7 @@ import { caatingaEnvs } from './envs17.js';
 import { lencoisEnvs } from './envs18.js';
 import { mangueEnvs } from './envs19.js';
 import { mataEnvs } from './envs20.js';
+import { cerradoEnvs } from './envs21.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -161,5 +162,6 @@ export function buildEnvs(THREE, scene) {
   lencoisEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   mangueEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   mataEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  cerradoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
