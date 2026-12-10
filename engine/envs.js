@@ -19,6 +19,7 @@ import { lencoisEnvs } from './envs18.js';
 import { mangueEnvs } from './envs19.js';
 import { mataEnvs } from './envs20.js';
 import { cerradoEnvs } from './envs21.js';
+import { taigaEnvs } from './envs22.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -163,5 +164,6 @@ export function buildEnvs(THREE, scene) {
   mangueEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   mataEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   cerradoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  taigaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
