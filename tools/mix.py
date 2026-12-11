@@ -81,6 +81,8 @@ def _(): d=5.0; t=T(d); return np.sin(2*np.pi*4200*t)*((t*14)%1<0.3)*0.05*env(in
 def _(): d=1.2; t=T(d); return sum(np.sin(2*np.pi*f*t)*np.exp(-(t-o)*6)*(t>o) for f,o in ((1568,0),(2093,0.15),(2637,0.3)))*0.15
 @reg('shoot')
 def _(): d=0.9; return sweep(3000,600,d)*np.exp(-T(d)*3)*0.18
+@reg('horn')
+def _(): d=1.1; t=T(d); g=((t<0.28)|((t>0.42)&(t<1.0))).astype(float); x=sum(np.sign(np.sin(2*np.pi*f*t)) for f in (330,415))*0.13; return lp(x,2200)*lp(g,40)
 @reg('buzz')
 def _(): d=1.5; t=T(d); return np.sign(np.sin(2*np.pi*120*t))*0.1*env(int(d*SR),0.2,0.4)
 @reg('ouch')
