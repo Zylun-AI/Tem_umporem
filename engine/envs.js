@@ -21,6 +21,7 @@ import { mataEnvs } from './envs20.js';
 import { cerradoEnvs } from './envs21.js';
 import { taigaEnvs } from './envs22.js';
 import { chapadaEnvs } from './envs23.js';
+import { pampaEnvs } from './envs24.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -167,5 +168,6 @@ export function buildEnvs(THREE, scene) {
   cerradoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   taigaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   chapadaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  pampaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
