@@ -222,7 +222,7 @@ export class Char {
       const pa = E.lg.attributes.position;
       for (let i = 0; i < pa.count; i++) { const lx = E.bx[i], ly = E.by[i] + c; const x = lx * ct - ly * st, y = lx * st + ly * ct; pa.setXYZ(i, x, y, -E.R + Math.sqrt(Math.max(0.0004, E.R * E.R - x * x - y * y)) + 0.02); }
       pa.needsUpdate = true;
-      E.pupil.scale.setScalar(e.pr); E.pupil.position.set((this._gx || 0) * 0.035, (this._gy || 0) * 0.035, 0);
+      E.pupil.scale.set(e.pr, e.pr, 1); E.pupil.position.set((this._gx || 0) * 0.035, (this._gy || 0) * 0.035, 0);
     }
     for (const k in this.mf) this.mf[k].visible = false; const m = this.mf[e.mouth]; if (m) { m.visible = true; m.scale.x = e.mw; }
     if (e.mouth === 'gritt') this.mf.gritt.visible = true;

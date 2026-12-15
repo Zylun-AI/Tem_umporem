@@ -72,7 +72,7 @@ function makeCtx(beat, t) {
   const ctx = {
     THREE, scene, camera, t, beat, dur: beat.dur, u: t / beat.dur, ENV, CH, MINI, PROPS, ease, lerp, clamp, lerpV, uiList: ui,
     state: { shake: 0, flash: null, fade: 0, noCap: false, vig: 1, noise: 0 },
-    env(name, p = {}) { const E = ENV[name]; if (!E) throw new Error('env? ' + name); for (const k in ENV) ENV[k].g.visible = false; E.g.visible = true; E.apply && E.apply(p, t, ctx);
+    env(name, p = {}) { const E = ENV[name]; if (!E) throw new Error('env? ' + name); for (const k in ENV) ENV[k].g.visible = false; E.g.visible = true; E.apply && E.apply(p, t, ctx); camera.far = E.far || 900;
       scene.background = new THREE.Color(E.bg); if (E.fog) scene.fog = new THREE.Fog(E.fog[0], E.fog[1], E.fog[2]); else scene.fog = null;
       hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); sun.target.position.set(0, 0, 0);
       ctx.cur = E; return E; },
