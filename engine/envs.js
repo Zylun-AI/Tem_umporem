@@ -24,6 +24,7 @@ import { chapadaEnvs } from './envs23.js';
 import { pampaEnvs } from './envs24.js';
 import { tepuiEnvs } from './envs25.js';
 import { capadociaEnvs } from './envs26.js';
+import { venusEnvs } from './envs27.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -173,5 +174,6 @@ export function buildEnvs(THREE, scene) {
   pampaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   tepuiEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   capadociaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  venusEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }

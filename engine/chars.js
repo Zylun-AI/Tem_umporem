@@ -265,6 +265,7 @@ export function makeProp(key) {
   else if (key === 'rod') { add(new THREE.CylinderGeometry(0.012, 0.02, 1.8, 6), 0x6a4a2a, [0, 0.35, 0.55], [-0.9, 0, 0]); }
   else if (key === 'cloth') { add(new THREE.BoxGeometry(0.22, 0.2, 0.04), 0xf2f2f2, [0, -0.02, 0.08]); }
   else if (key === 'broom') { add(new THREE.CylinderGeometry(0.018, 0.018, 1.25, 6), 0xb07a3c, [0, -0.3, 0.12], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.3, 0.16, 0.08), 0xd9b84a, [0, -0.93, 0.24], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.32, 0.04, 0.09), 0xc0392b, [0, -0.84, 0.225], [0.18, 0, 0]); }
+  else if (key === 'wand') { add(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6), 0xff4d88, [0, -0.02, 0.12], [1.35, 0, 0]); add(new THREE.TorusGeometry(0.075, 0.014, 8, 20), 0xff4d88, [0, 0.03, 0.34]); }
   else if (key === 'bolt') { add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 6), 0x9aa0a6, [0, -0.04, 0.05], [1.5, 0, 0]); }
   return g;
 }
