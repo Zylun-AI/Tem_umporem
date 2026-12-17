@@ -87,6 +87,7 @@ export const EMOTES = {
   tired: { eye: 0.7, lid: 0.55, tilt: -0.15, pr: 0.9, mouth: 'flat', mw: 0.8 },
   cry: { eye: 0.9, lid: 0.25, tilt: -0.55, pr: 1.0, mouth: 'wide', mw: 1 },
   deadpan: { eye: 1, lid: 0.45, tilt: 0, pr: 0.9, mouth: 'flat', mw: 1 },
+  asleep: { eye: 0.85, lid: 0.93, tilt: 0, pr: 1, mouth: 'o', mw: 0.8 },
 };
 
 // ---------------- CHARACTER ----------------
@@ -266,6 +267,8 @@ export function makeProp(key) {
   else if (key === 'cloth') { add(new THREE.BoxGeometry(0.22, 0.2, 0.04), 0xf2f2f2, [0, -0.02, 0.08]); }
   else if (key === 'broom') { add(new THREE.CylinderGeometry(0.018, 0.018, 1.25, 6), 0xb07a3c, [0, -0.3, 0.12], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.3, 0.16, 0.08), 0xd9b84a, [0, -0.93, 0.24], [0.18, 0, 0]); add(new THREE.BoxGeometry(0.32, 0.04, 0.09), 0xc0392b, [0, -0.84, 0.225], [0.18, 0, 0]); }
   else if (key === 'wand') { add(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6), 0xff4d88, [0, -0.02, 0.12], [1.35, 0, 0]); add(new THREE.TorusGeometry(0.075, 0.014, 8, 20), 0xff4d88, [0, 0.03, 0.34]); }
+  else if (key === 'oar') { add(new THREE.CylinderGeometry(0.025, 0.025, 1.9, 6), 0xb07a3c, [0.1, -0.25, 0.15], [0.15, 0, -0.25]); add(new THREE.BoxGeometry(0.2, 0.5, 0.04), 0xc98a44, [-0.17, -1.35, 0.0], [0.15, 0, -0.25]); }
+  else if (key === 'straw') { for (let i = 0; i < 9; i++) add(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 5), [0xe2b955, 0xcf9f3e, 0xf0cf74][i % 3], [0.2, -0.04 + (i % 3) * 0.05, 0.05 + Math.floor(i / 3) * 0.05], [0, 0, 1.57]); }
   else if (key === 'bolt') { add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 6), 0x9aa0a6, [0, -0.04, 0.05], [1.5, 0, 0]); }
   return g;
 }

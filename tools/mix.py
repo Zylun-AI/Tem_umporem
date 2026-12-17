@@ -33,6 +33,18 @@ def _(): d=1.0; t=T(d); return (np.sin(2*np.pi*1320*t)+0.4*np.sin(2*np.pi*2640*t
 def _(): d=0.5; x=hp(noise(d),3000)*(0.5+0.5*np.sin(2*np.pi*14*T(d))); return x*env(int(d*SR),0.02,0.1)*0.4
 @reg('alarm')
 def _(): d=1.6; t=T(d); f=np.where((t*5)%1<0.5,880,660); return np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*0.25*env(int(d*SR),0.01,0.1)
+@reg('rooster')
+def _():
+    out=[]
+    for f0,f1,d in ((520,640,0.16),(600,720,0.14),(700,900,0.2),(950,620,0.75)):
+        t=T(d); f=(f0+(f1-f0)*(t/d))*(1+0.02*np.sin(2*np.pi*28*t)); ph=2*np.pi*np.cumsum(f)/SR
+        x=np.sin(ph)+0.6*np.sin(2*ph)+0.45*np.sin(3*ph)+0.25*np.sin(4*ph)+bp(noise(d),1500,4000)*0.25
+        out+=[x*env(len(x),0.02,0.06 if d<0.5 else 0.3),np.zeros(int(0.03*SR))]
+    return np.concatenate(out)*0.32
+@reg('saw')
+def _(): d=1.2; t=T(d); return bp(noise(d),900,5000)*np.abs(np.sin(2*np.pi*1.25*t))*(0.6+0.4*np.sign(np.sin(2*np.pi*70*t)))*env(int(d*SR),0.03,0.1)*0.5
+@reg('snore')
+def _(): d=2.0; t=T(d); return (lp(noise(d),500)*(0.5+0.5*np.sign(np.sin(2*np.pi*38*t)))*np.where(t<1.1,np.sin(np.pi*t/1.1)**2,0)*0.9+0.12*np.sin(2*np.pi*(500-150*t)*t)*np.where(t>1.2,np.exp(-(t-1.2)*4),0))
 @reg('wind')
 def _(): d=4.0; x=lp(noise(d),500)*(0.6+0.4*np.sin(2*np.pi*0.35*T(d))); return x*env(int(d*SR),0.8,1.0)*0.9
 @reg('engine')
