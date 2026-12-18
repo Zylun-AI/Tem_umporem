@@ -33,6 +33,25 @@ def _(): d=1.0; t=T(d); return (np.sin(2*np.pi*1320*t)+0.4*np.sin(2*np.pi*2640*t
 def _(): d=0.5; x=hp(noise(d),3000)*(0.5+0.5*np.sin(2*np.pi*14*T(d))); return x*env(int(d*SR),0.02,0.1)*0.4
 @reg('alarm')
 def _(): d=1.6; t=T(d); f=np.where((t*5)%1<0.5,880,660); return np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*0.25*env(int(d*SR),0.01,0.1)
+@reg('roar')
+def _():
+    d=2.2; t=T(d); f=70+70*np.exp(-((t-0.5)/0.45)**2)-18*(t/d); f=f*(1+0.10*np.sin(2*np.pi*23*t)+0.05*lp(noise(d),30)*6); ph=2*np.pi*np.cumsum(f)/SR
+    x=np.tanh(2.6*(np.sin(ph)+0.7*np.sin(2*ph+0.4)+0.5*np.sin(3*ph)+0.35*np.sin(5*ph)))*0.6+bp(noise(d),180,1500)*0.9*(0.6+0.4*np.sin(2*np.pi*31*t))
+    return lp(x,2600)*env(len(x),0.12,0.9)*0.75
+@reg('bellow')
+def _():
+    d=1.5; t=T(d); f=120+45*np.sin(np.pi*t/d); f=f*(1+0.03*np.sin(2*np.pi*9*t)); ph=2*np.pi*np.cumsum(f)/SR
+    x=np.sin(ph)+0.8*np.sin(2*ph)+0.5*np.sin(3*ph)+0.3*np.sin(4*ph)+bp(noise(d),200,900)*0.25
+    return lp(x,1500)*env(len(x),0.15,0.5)*0.4
+@reg('pan')
+def _():
+    out=[]
+    for k in range(3):
+        d=0.32; t=T(d); x=sum(a*np.sin(2*np.pi*f*t) for f,a in ((820,1),(1370,.7),(2210,.6),(3480,.35)))*np.exp(-t*13)+hp(noise(d),3000)*np.exp(-t*90)*0.8
+        out.append(x)
+    return np.concatenate(out)*0.4
+@reg('thud')
+def _(): d=0.8; return (sweep(75,32,d)*np.exp(-T(d)*6)+lp(noise(d),160)*np.exp(-T(d)*9)*1.6)*0.95
 @reg('rooster')
 def _():
     out=[]
