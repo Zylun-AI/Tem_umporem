@@ -221,7 +221,7 @@ export class Char {
       E.white.scale.set(1, 1.15 * e.eye, 1);
       const cover = Math.min(1, e.lid + (this._blink || 0)); const top = 0.115 * e.eye; const c = top * (1 - 2 * cover) + 0.17; const th = e.tilt * E.sx; const ct = Math.cos(th), st = Math.sin(th);
       const pa = E.lg.attributes.position;
-      for (let i = 0; i < pa.count; i++) { const lx = E.bx[i], ly = E.by[i] + c; const x = lx * ct - ly * st, y = lx * st + ly * ct; pa.setXYZ(i, x, y, -E.R + Math.sqrt(Math.max(0.0004, E.R * E.R - x * x - y * y)) + 0.02); }
+      for (let i = 0; i < pa.count; i++) { const lx = E.bx[i], ly = E.by[i] + c; let x = lx * ct - ly * st, y = lx * st + ly * ct; const rr = Math.hypot(x, y), rm = E.R * 0.97; if (rr > rm) { x *= rm / rr; y *= rm / rr; } pa.setXYZ(i, x, y, -E.R + Math.sqrt(Math.max(0.0004, E.R * E.R - x * x - y * y)) + 0.02); }
       pa.needsUpdate = true;
       E.pupil.scale.set(e.pr, e.pr, 1); E.pupil.position.set((this._gx || 0) * 0.035, (this._gy || 0) * 0.035, 0);
     }

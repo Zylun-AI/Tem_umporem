@@ -27,6 +27,7 @@ import { capadociaEnvs } from './envs26.js';
 import { venusEnvs } from './envs27.js';
 import { totoraEnvs } from './envs28.js';
 import { cretaceoEnvs } from './envs29.js';
+import { titaEnvs } from './envs30.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -179,5 +180,6 @@ export function buildEnvs(THREE, scene) {
   venusEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   totoraEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   cretaceoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  titaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
