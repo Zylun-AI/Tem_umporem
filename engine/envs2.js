@@ -247,13 +247,13 @@ export function extraEnvs(U) {
     for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const x = -5.2 + c * 3.4, z = -1.6 + r * 2.6; B(g, 1.2, 0.08, 0.8, 0xe8d9b0, x, 0.78, z); B(g, 1.1, 0.04, 0.7, 0xb8a47a, x, 0.74, z); for (const [dx, dz] of [[-0.5, -0.3], [0.5, -0.3], [-0.5, 0.3], [0.5, 0.3]]) Cy(g, 0.03, 0.03, 0.74, 0x777, x + dx, 0.37, z + dz); B(g, 0.5, 0.06, 0.5, 0x2e6fb5, x, 0.5, z + 0.7); B(g, 0.5, 0.5, 0.06, 0x2e6fb5, x, 0.8, z + 0.95); Cy(g, 0.03, 0.03, 0.5, 0x777, x - 0.2, 0.25, z + 0.7); Cy(g, 0.03, 0.03, 0.5, 0x777, x + 0.2, 0.25, z + 0.7); }
     B(g, 2.2, 0.1, 1.0, 0x7a4a2b, 5.4, 0.95, -4.3); B(g, 2.0, 0.9, 0.9, 0x6a3f24, 5.4, 0.45, -4.3);
     Cy(g, 0.35, 0.35, 0.06, 0xffffff, 6, 3.2, -5.8, { r: [Math.PI / 2, 0, 0] }); B(g, 0.03, 0.25, 0.02, 0x111, 6, 3.28, -5.75); B(g, 0.2, 0.03, 0.02, 0x111, 6.08, 3.2, -5.75);
-    for (let i = 0; i < 3; i++) { B(g, 2.4, 1.8, 0.1, 0x9fd4ff, -3 + i * 3, 2.4, 5.9, { basic: true }); B(g, 2.6, 0.12, 0.3, 0xfff, -3 + i * 3, 1.45, 5.8); }
+    const cwin = []; for (let i = 0; i < 3; i++) { cwin.push(B(g, 2.4, 1.8, 0.1, 0x9fd4ff, -3 + i * 3, 2.4, 5.9, { basic: true })); B(g, 2.6, 0.12, 0.3, 0xfff, -3 + i * 3, 1.45, 5.8); }
     B(g, 1.4, 1.0, 0.06, 0xf5e6c8, -7.9, 2.3, -3.5, { r: [0, Math.PI / 2, 0] }); B(g, 1.0, 1.2, 0.06, 0x9a6a3a, -7.9, 2.3, -1.6, { r: [0, Math.PI / 2, 0] });
-    // porta na parede da direita (x=8), vão z 1.6..2.8, dobradiça em z=1.6; p.door 0..1 abre para dentro
+    // {night:true} = sala à noite (luz fraca, janelas escuras). porta na parede da direita (x=8), vão z 1.6..2.8, dobradiça em z=1.6; p.door 0..1 abre para dentro
     B(g, 0.32, 0.14, 1.5, 0x6a3f24, 7.85, 2.42, 2.2); for (const z of [1.52, 2.88]) B(g, 0.32, 2.4, 0.14, 0x6a3f24, 7.85, 1.2, z);
     B(g, 0.12, 2.3, 1.2, 0x2a2016, 7.97, 1.15, 2.2, { basic: true });
     const dr = new T.Group(); dr.position.set(7.84, 0, 1.6); g.add(dr); B(dr, 0.07, 2.3, 1.2, 0x8a5a32, 0, 1.15, 0.6); B(dr, 0.06, 0.5, 0.4, 0xbfe3ff, -0.03, 1.7, 0.6, { basic: true }); Sp(dr, 0.05, 0xd4af37, -0.08, 1.05, 1.05);
-    return { bg: 0xfff3d0, fog: null, hemi: [0xfff9e8, 0x9a8a6a, 1.05], sun: [0xfff0d0, 0.5, [5, 12, 10]], apply(p, t) { dr.rotation.y = -(p.door || 0) * 1.5; const D = g.userData.bc; D.bx.fillStyle = '#fbfbf8'; D.bx.fillRect(0, 0, 1536, 576); D.bx.strokeStyle = '#d5d9dd'; D.bx.lineWidth = 3; D.bx.strokeRect(6, 6, 1524, 564); if (p.board) p.board(D.bx, 1536, 576); D.bt.needsUpdate = true; } };
+    return { bg: 0xfff3d0, fog: null, hemi: [0xfff9e8, 0x9a8a6a, 1.05], sun: [0xfff0d0, 0.5, [5, 12, 10]], apply(p, t) { dr.rotation.y = -(p.door || 0) * 1.5; const nt = p.night ? 1 : 0; this.bg = nt ? 0x0c1224 : 0xfff3d0; this.hemi = nt ? [0x8fa6d8, 0x3a3a4a, 0.6] : [0xfff9e8, 0x9a8a6a, 1.05]; this.sun = nt ? [0xffe2a8, 0.35, [-5, 8, 4]] : [0xfff0d0, 0.5, [5, 12, 10]]; cwin.forEach(w => w.material.color.set(nt ? 0x101a3a : 0x9fd4ff)); const D = g.userData.bc; D.bx.fillStyle = '#fbfbf8'; D.bx.fillRect(0, 0, 1536, 576); D.bx.strokeStyle = '#d5d9dd'; D.bx.lineWidth = 3; D.bx.strokeRect(6, 6, 1524, 564); if (p.board) p.board(D.bx, 1536, 576); D.bt.needsUpdate = true; } };
   });
 
   // ================= SALA DO GERADOR =================
