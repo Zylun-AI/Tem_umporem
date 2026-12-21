@@ -29,6 +29,7 @@ import { totoraEnvs } from './envs28.js';
 import { cretaceoEnvs } from './envs29.js';
 import { titaEnvs } from './envs30.js';
 import { quintalEnvs } from './envs31.js';
+import { salarEnvs } from './envs32.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -183,5 +184,6 @@ export function buildEnvs(THREE, scene) {
   cretaceoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   titaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   quintalEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  salarEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
