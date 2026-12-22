@@ -30,6 +30,7 @@ import { cretaceoEnvs } from './envs29.js';
 import { titaEnvs } from './envs30.js';
 import { quintalEnvs } from './envs31.js';
 import { salarEnvs } from './envs32.js';
+import { geiserEnvs } from './envs33.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -185,5 +186,6 @@ export function buildEnvs(THREE, scene) {
   titaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   quintalEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   salarEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  geiserEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
