@@ -32,6 +32,7 @@ import { quintalEnvs } from './envs31.js';
 import { salarEnvs } from './envs32.js';
 import { geiserEnvs } from './envs33.js';
 import { eraEnvs } from './envs34.js';
+import { fiordeEnvs } from './envs35.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -189,5 +190,6 @@ export function buildEnvs(THREE, scene) {
   salarEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   geiserEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   eraEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  fiordeEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
