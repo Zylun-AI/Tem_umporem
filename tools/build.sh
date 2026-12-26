@@ -16,7 +16,7 @@ FRAMES=$(python3 -c "import math;print(math.ceil($TOTAL*$FPS))")
 echo "== efeitos"; EP=$EP FMT=$FMT node tools/render.js sfx "$W/sfx.json"
 echo "== render: $FRAMES quadros"
 SEG=$(( (FRAMES + NPROC*4 - 1) / (NPROC*4) )); rm -f "$W"/seg_*.mp4
-seq 0 $(( (FRAMES + SEG - 1) / SEG - 1 )) | xargs -P "$NPROC" -I{} bash -c "f0=\$(({}*$SEG)); f1=\$(( f0+$SEG < $FRAMES ? f0+$SEG : $FRAMES )); EP=$EP FMT=$FMT node tools/render.js range \$f0 \$f1 $FPS $W/seg_\$(printf %04d {}).mp4 > $W/seg_\$(printf %04d {}).log 2>&1 || { echo FALHOU seg {}; tail -20 $W/seg_\$(printf %04d {}).log; exit 255; }"
+seq 0 $(( (FRAMES + SEG - 1) / SEG - 1 )) | xargs -P "$NPROC" -I{} bash -c "f0=\$(({}*$SEG)); f1=\$(( f0+$SEG < $FRAMES ? f0+$SEG : $FRAMES )); ok=0; for try in 1 2 3; do EP=$EP FMT=$FMT node tools/render.js range \$f0 \$f1 $FPS $W/seg_\$(printf %04d {}).mp4 > $W/seg_\$(printf %04d {}).log 2>&1 && { ok=1; break; }; echo \"seg {}: tentativa \$try falhou, repetindo\"; done; [ \$ok = 1 ] || { echo FALHOU seg {}; tail -20 $W/seg_\$(printf %04d {}).log; exit 255; }"
 ls "$W"/seg_*.mp4 | sed "s#^#file '$PWD/#; s#\$#'#" > "$W/list.txt"
 ffmpeg -y -v error -f concat -safe 0 -i "$W/list.txt" -c copy "$W/video_only.mp4"
 echo "== áudio"; python3 tools/mix.py "$W" "$FMT"
