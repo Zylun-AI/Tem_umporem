@@ -60,6 +60,14 @@ def _():
         x=np.sin(ph)+0.6*np.sin(2*ph)+0.45*np.sin(3*ph)+0.25*np.sin(4*ph)+bp(noise(d),1500,4000)*0.25
         out+=[x*env(len(x),0.02,0.06 if d<0.5 else 0.3),np.zeros(int(0.03*SR))]
     return np.concatenate(out)*0.32
+@reg('bark')
+def _():
+    out=[]
+    for k,f0 in enumerate((520,470)):
+        d=0.16; t=T(d); f=f0*(1+0.6*np.exp(-t*40))-200*t; ph=2*np.pi*np.cumsum(f)/SR
+        x=np.tanh(2.2*(np.sin(ph)+0.7*np.sin(2*ph)+0.4*np.sin(3*ph)))+bp(noise(d),700,3000)*0.5
+        out+=[lp(x,3200)*np.exp(-t*14)*env(len(x),0.004,0.04),np.zeros(int(0.12*SR))]
+    return np.concatenate(out)*0.45
 @reg('saw')
 def _(): d=1.2; t=T(d); return bp(noise(d),900,5000)*np.abs(np.sin(2*np.pi*1.25*t))*(0.6+0.4*np.sign(np.sin(2*np.pi*70*t)))*env(int(d*SR),0.03,0.1)*0.5
 @reg('snore')
