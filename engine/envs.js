@@ -34,6 +34,7 @@ import { geiserEnvs } from './envs33.js';
 import { eraEnvs } from './envs34.js';
 import { fiordeEnvs } from './envs35.js';
 import { mercurioEnvs } from './envs36.js';
+import { europaEnvs } from './envs37.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -193,5 +194,6 @@ export function buildEnvs(THREE, scene) {
   eraEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   fiordeEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   mercurioEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  europaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
