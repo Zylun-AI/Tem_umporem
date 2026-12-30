@@ -36,6 +36,7 @@ import { fiordeEnvs } from './envs35.js';
 import { mercurioEnvs } from './envs36.js';
 import { europaEnvs } from './envs37.js';
 import { outbackEnvs } from './envs38.js';
+import { alpesEnvs } from './envs39.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -197,5 +198,6 @@ export function buildEnvs(THREE, scene) {
   mercurioEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   europaEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   outbackEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  alpesEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
