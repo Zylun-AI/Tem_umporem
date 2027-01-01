@@ -38,6 +38,7 @@ import { europaEnvs } from './envs37.js';
 import { outbackEnvs } from './envs38.js';
 import { alpesEnvs } from './envs39.js';
 import { rapanuiEnvs } from './envs40.js';
+import { articoEnvs } from './envs41.js';
 
 export function buildEnvs(THREE, scene) {
   const envs = {};
@@ -201,5 +202,6 @@ export function buildEnvs(THREE, scene) {
   outbackEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   alpesEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   rapanuiEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
+  articoEnvs({ THREE, B, Cy, Sp, Pl, cvs, mkEnv, rng, sky, winTex, mix, clamp, lerp, col, lam, hex });
   return envs;
 }
